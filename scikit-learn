@@ -1,0 +1,22 @@
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LinearRegression
+from sklearn.neighbors import KNeighborsRegressor
+import matplotlib.pyplot as plt
+import pandas as pd
+from sklearn.datasets import fetch_openml
+# Load the dataset iand return X and y
+xi =load_iris(return_X_y=True)
+#print(xi)
+x,y = load_iris(return_X_y=True)
+#print(x)    
+#print(y)
+model = LinearRegression()
+
+model.fit(x,y)
+model = KNeighborsRegressor()
+model.fit(x,y)
+print(model.predict(x))
+pred = model.predict(x)
+plt.scatter(pred,y)
+df=fetch_openml('titanic',version=1,as_frame=True)['data']
+print(df.info)
